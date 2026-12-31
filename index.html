@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com https://api.crossref.org data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Yunhaus"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e8edf1"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161a">
+<meta name="description" content="논문과 교재를 읽으며 AI에게 바로 묻는 PDF 뷰어">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>Yunhaus</title>
+  <script type="module" crossorigin src="./assets/index-ByaiF_hK.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/ui-D3a5_kIk.js">
+  <link rel="modulepreload" crossorigin href="./assets/providers-DXlCSGgY.js">
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-Tajvzt7p.js">
+  <link rel="modulepreload" crossorigin href="./assets/state-FO5HvWg4.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DDCKC257.css">
+</head>
+<body>
+<header id="bar">
+  <button id="b-side" class="ic" title="왼쪽 패널"></button>
+  <button id="b-open" class="ic" title="PDF 열기"></button>
+  <div id="tabs" role="tablist"></div>
+  <button id="b-theme" class="ic" title="다크 모드"></button>
+  <button id="b-set" class="ic" title="설정"></button>
+  <button id="b-chat" class="ic" title="AI 패널"></button>
+</header>
+<div id="tools">
+  <span class="grp"><button id="b-prev" class="ic" title="이전 쪽"></button><input id="page" inputmode="numeric" aria-label="쪽 번호"><span id="pages">/ 0</span><button id="b-next" class="ic" title="다음 쪽"></button></span>
+  <span class="grp"><button id="b-out" class="ic" title="축소"></button><button id="zoom" title="너비에 맞추기">100%</button><button id="b-in" class="ic" title="확대"></button></span>
+  <span class="grp"><button id="b-region" class="tx" title="그림이나 표를 드래그해서 AI에게 묻거나 PPT용으로 보관"></button><button id="b-pen" class="ic" title="펜으로 쓰기"></button><button id="b-note" class="tx" title="원하는 자리에 메모 붙이기"></button><button id="b-find" class="ic" title="찾기"></button></span>
+  <button id="b-paper" class="tx" title="PDF 쪽의 배경도 어둡게 바꿔 눈부심을 줄입니다. 그림 색도 함께 바뀝니다."></button>
+  <span class="grow"></span>
+  <span id="saved" role="status"></span>
+  <button id="b-refs" class="tx" title="참고문헌 관리"></button>
+  <button id="b-print" class="ic" title="인쇄"></button>
+  <button id="b-export" class="tx"></button>
+  <button id="b-slides" class="tx main"></button>
+</div>
+<main id="main">
+  <aside id="side">
+    <nav><button data-pane="outline">목차</button><button data-pane="thumbs">쪽</button><button data-pane="marks">표시</button></nav>
+    <div id="outline" class="pane"></div><div id="thumbs" class="pane"></div><div id="marks" class="pane"></div>
+  </aside>
+  <section id="center">
+    <div id="find" hidden><input id="find-q" placeholder="문서에서 찾기" aria-label="찾을 말"><span id="find-n"></span><button id="find-prev" class="ic" title="이전 결과"></button><button id="find-next" class="ic" title="다음 결과"></button><button id="find-x" class="ic" title="닫기"></button></div>
+    <div id="scroll" tabindex="0"><div id="viewer" class="pdfViewer"></div></div>
+    <div id="home"></div>
+    <div id="pop" hidden></div>
+    <div id="pen" hidden></div>
+  </section>
+  <div id="grip" role="separator" aria-label="AI 패널 너비 조절"></div>
+  <aside id="chat"></aside>
+</main>
+<div id="overlay" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="print"></div>
+<div id="toast" role="status"></div>
+</body>
+</html>
