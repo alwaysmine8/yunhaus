@@ -1,4 +1,4 @@
-# Yunhaus
+# Yunhaus PDF
 
 햇빛 드는 나의 서재. 논문과 교재를 읽으며 AI에게 바로 묻는 PDF 뷰어의 웹앱입니다.
 
